@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grand Theft Roblox - GTR </title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0B0E14;
+            color: #FFFFFF;
+            overflow-x: hidden;
+        }
+
+        /* GTA VI Color Palette */
+        :root {
+            --gta-pink: #FF69B4;
+            --gta-purple: #9B4B9B;
+            --gta-blue: #4A90E2;
+            --gta-teal: #2AB7CA;
+            --gta-dark: #0B0E14;
+            --gta-darker: #07090E;
+            --gta-gray: #1E2229;
+            --gta-light-gray: #8A8F99;
+            --gta-white: #FFFFFF;
+            --gradient-vi: linear-gradient(135deg, #FF69B4, #9B4B9B, #4A90E2);
+        }
+
+        /* Header/Navegación */
+        header {
+            background: rgba(11, 14, 20, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 16px 48px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo-icon {
+            font-size: 24px;
+            font-weight: 800;
+            background: var(--gradient-vi);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .logo-text {
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: var(--gta-white);
+        }
+
+        nav ul {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        nav ul li a {
+            color: var(--gta-light-gray);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 15px;
+            transition: 0.2s;
+        }
+
+        nav ul li a:hover {
+            color: var(--gta-white);
+        }
+
+        .notify-btn {
+            background: transparent;
+            color: var(--gta-white);
+            padding: 10px 24px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .notify-btn:hover {
+            border-color: var(--gta-white);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 120px 48px 80px;
+            position: relative;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .hero-content {
+            max-width: 600px;
+        }
+
+        .hero-tag {
+            color: var(--gta-light-gray);
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+        }
+
+        .hero h1 {
+            font-size: 64px;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 24px;
+        }
+
+        .hero h1 span {
+            background: var(--gradient-vi);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-description {
+            font-size: 18px;
+            line-height: 1.6;
+            color: var(--gta-light-gray);
+            margin-bottom: 32px;
+            max-width: 500px;
+        }
+
+        .release-info {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .release-date {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .date-box {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 12px 24px;
+        }
+
+        .date-label {
+            font-size: 12px;
+            color: var(--gta-light-gray);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+        }
+
+        .date-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--gta-white);
+        }
+
+        .platforms {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .platform-icon {
+            color: var(--gta-light-gray);
+            font-size: 14px;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 48px;
+            margin-top: 16px;
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stat-number {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--gta-white);
+        }
+
+        .stat-label {
+            font-size: 13px;
+            color: var(--gta-light-gray);
+            margin-top: 4px;
+        }
+
+        .hero-image {
+            position: relative;
+            margin-left: 60px;
+        }
+
+        .hero-image img {
+            width: 100%;
+            max-width: 600px;
+            border-radius: 12px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .gradient-bar {
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            width: 200px;
+            height: 200px;
+            background: var(--gradient-vi);
+            filter: blur(80px);
+            opacity: 0.15;
+            z-index: -1;
+        }
+
+        /* About Section */
+        .about {
+            padding: 80px 48px;
+            background: var(--gta-darker);
+        }
+
+        .section-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            margin-bottom: 48px;
+        }
+
+        .section-subtitle {
+            color: var(--gta-light-gray);
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-size: 40px;
+            font-weight: 700;
+            line-height: 1.2;
+            max-width: 800px;
+        }
+
+        .section-title span {
+            background: var(--gradient-vi);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+
+        .about-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 32px;
+            transition: 0.2s;
+        }
+
+        .about-card:hover {
+            background: rgba(255, 255, 255, 0.03);
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .about-icon {
+            font-size: 32px;
+            margin-bottom: 24px;
+        }
+
+        .about-card h3 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: var(--gta-white);
+        }
+
+        .about-card p {
+            color: var(--gta-light-gray);
+            line-height: 1.6;
+            font-size: 15px;
+        }
+
+        /* Features */
+        .features {
+            padding: 80px 48px;
+            background: var(--gta-dark);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 32px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-item {
+            display: flex;
+            gap: 20px;
+            padding: 24px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+        }
+
+        .feature-number {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--gta-pink);
+            opacity: 0.5;
+        }
+
+        .feature-content h4 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--gta-white);
+        }
+
+        .feature-content p {
+            color: var(--gta-light-gray);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* Vehicles */
+        .vehicles {
+            padding: 80px 48px;
+            background: var(--gta-darker);
+        }
+
+        .vehicles-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            max-width: 1200px;
+            margin: 40px auto 0;
+        }
+
+        .vehicle-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .vehicle-image {
+            width: 100%;
+            height: 120px;
+            background: var(--gta-gray);
+            border-radius: 8px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gta-light-gray);
+            font-size: 12px;
+        }
+
+        .vehicle-card h4 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 4px;
+            color: var(--gta-white);
+        }
+
+        .vehicle-type {
+            color: var(--gta-light-gray);
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Development Roadmap */
+        .roadmap {
+            padding: 80px 48px;
+            background: var(--gta-dark);
+        }
+
+        .roadmap-timeline {
+            max-width: 800px;
+            margin: 60px auto 0;
+        }
+
+        .milestone {
+            display: flex;
+            gap: 32px;
+            padding: 24px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .milestone:last-child {
+            border-bottom: none;
+        }
+
+        .milestone-date {
+            min-width: 100px;
+        }
+
+        .milestone-quarter {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--gta-white);
+            background: rgba(255, 255, 255, 0.05);
+            padding: 4px 12px;
+            border-radius: 20px;
+            display: inline-block;
+        }
+
+        .milestone-content h4 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--gta-white);
+        }
+
+        .milestone-content p {
+            color: var(--gta-light-gray);
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        /* Newsletter */
+        .newsletter {
+            padding: 80px 48px;
+            background: var(--gta-darker);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .newsletter-container {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .newsletter h3 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .newsletter p {
+            color: var(--gta-light-gray);
+            margin-bottom: 32px;
+            line-height: 1.6;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 12px;
+        }
+
+        .newsletter-input {
+            flex: 1;
+            padding: 14px 20px;
+            border-radius: 6px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.02);
+            color: var(--gta-white);
+            font-size: 15px;
+        }
+
+        .newsletter-input:focus {
+            outline: none;
+            border-color: rgba(255, 255, 255, 0.3);
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .newsletter-btn {
+            background: var(--gta-white);
+            color: var(--gta-dark);
+            padding: 14px 28px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 14px;
+            border: none;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .newsletter-btn:hover {
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        .newsletter-note {
+            margin-top: 24px;
+            font-size: 12px;
+            color: var(--gta-light-gray);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--gta-darker);
+            padding: 48px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 32px;
+        }
+
+        .footer-links a {
+            color: var(--gta-light-gray);
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: var(--gta-white);
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 24px;
+        }
+
+        .footer-social a {
+            color: var(--gta-light-gray);
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .footer-social a:hover {
+            color: var(--gta-white);
+        }
+
+        .footer-copyright {
+            margin-top: 48px;
+            text-align: center;
+            color: var(--gta-light-gray);
+            font-size: 12px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 32px;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero {
+                flex-direction: column;
+                padding: 100px 24px 60px;
+            }
+
+            .hero-image {
+                margin-left: 0;
+                margin-top: 60px;
+            }
+
+            .about-grid,
+            .features-grid,
+            .vehicles-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .vehicles-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-content {
+                flex-direction: column;
+                gap: 32px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 16px 24px;
+                flex-direction: column;
+                gap: 16px;
+            }
+
+            nav ul {
+                gap: 20px;
+            }
+
+            .hero h1 {
+                font-size: 48px;
+            }
+
+            .vehicles-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+            }
+
+            .milestone {
+                flex-direction: column;
+                gap: 16px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-stats {
+                flex-direction: column;
+                gap: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <span class="logo-icon">GTR</span>
+            <span class="logo-text">GRAND THEFT ROBLOX</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#acerca">Acerca de</a></li>
+                <li><a href="#caracteristicas">Características</a></li>
+                <li><a href="#roadmap">Roadmap</a></li>
+            </ul>
+        </nav>
+        <button class="notify-btn">Notificarme</button>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero">
+        <div class="hero-content">
+            <div class="hero-tag">PRÓXIMAMENTE</div>
+            <h1>Grand Theft <span>Roblox</span></h1>
+            <p class="hero-description">
+                Un juego de rol criminal en Roblox. Actualmente en desarrollo para 2026-2027.
+            </p>
+            
+            <div class="release-info">
+                <div class="release-date">
+                    <div class="date-box">
+                        <div class="date-label">Lanzamiento estimado</div>
+                        <div class="date-value">2026-2027</div>
+                    </div>
+                </div>
+                <div class="platforms">
+                    <span class="platform-icon">🎮 Roblox</span>
+                    <span class="platform-icon">💻 PC</span>
+                    <span class="platform-icon">📱 Móvil</span>
+                </div>
+            </div>
+
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-number">En desarrollo</span>
+                    <span class="stat-label">Estado actual</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">2026</span>
+                    <span class="stat-label">Inicio desarrollo</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">~10</span>
+                    <span class="stat-label">Vehículos planeados en el lancamiento</span>
+                </div>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="https://placehold.co/600x400/1E2229/8A8F99?text=GTR+2027" alt="Grand Theft Roblox">
+            <div class="gradient-bar"></div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="acerca" class="about">
+        <div class="section-container">
+            <div class="section-header">
+                <div class="section-subtitle">SOBRE EL JUEGO</div>
+                <h2 class="section-title">
+                    Un juego de rol criminal <span>en Roblox</span>
+                </h2>
+            </div>
+            <div class="about-grid">
+                <div class="about-card">
+                    <div class="about-icon">🌆</div>
+                    <h3>Mundo abierto</h3>
+                    <p>Explora una ciudad con diferentes distritos, desde zonas residenciales hasta el distrito financiero.</p>
+                </div>
+                <div class="about-card">
+                    <div class="about-icon">🚗</div>
+                    <h3>Vehículos</h3>
+                    <p>Colecciona y conduce diferentes tipos de vehículos, cada uno con sus propias características.</p>
+                </div>
+                <div class="about-card">
+                    <div class="about-icon">💎</div>
+                    <h3>Economía</h3>
+                    <p>Sistema económico basado en trabajos legales e ilegales. Gana dinero y gasta en propiedades.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="caracteristicas" class="features">
+        <div class="section-container">
+            <div class="section-header">
+                <div class="section-subtitle">CARACTERÍSTICAS</div>
+                <h2 class="section-title">
+                    Lo que <span>planeamos</span> para GTR
+                </h2>
+            </div>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-number">01</div>
+                    <div class="feature-content">
+                        <h4>Misiones principales</h4>
+                        <p>Campaña principal con historia y personajes. Aproximadamente 20 misiones en el lanzamiento.</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-number">02</div>
+                    <div class="feature-content">
+                        <h4>Trabajos secundarios</h4>
+                        <p>Conductor de taxi, repartidor, mecánico, y otros trabajos legales para ganar dinero.</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-number">03</div>
+                    <div class="feature-content">
+                        <h4>Actividades ilegales</h4>
+                        <p>Robos, contrabando, y otras actividades criminales con diferentes niveles de riesgo.</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-number">04</div>
+                    <div class="feature-content">
+                        <h4>Personalización</h4>
+                        <p>Modifica tu personaje y vehículos con diferentes opciones cosméticas.</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-number">05</div>
+                    <div class="feature-content">
+                        <h4>Propiedades</h4>
+                        <p>Compra apartamentos y garajes para guardar tus vehículos.</p>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-number">06</div>
+                    <div class="feature-content">
+                        <h4>Clanes</h4>
+                        <p>Forma o únete a clanes para completar misiones cooperativas.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vehicles Section -->
+    <section class="vehicles">
+        <div class="section-container">
+            <div class="section-header">
+                <div class="section-subtitle">VEHÍCULOS</div>
+                <h2 class="section-title">
+                    <span>10+ vehículos</span> planeados
+                </h2>
+            </div>
+            <div class="vehicles-grid">
+                <div class="vehicle-card">
+                    <div class="vehicle-image">DEPORTIVO</div>
+                    <h4>Clase Deportivo</h4>
+                    <div class="vehicle-type">Alta velocidad</div>
+                </div>
+                <div class="vehicle-card">
+                    <div class="vehicle-image">MUSCLE</div>
+                    <h4>Clase Muscle</h4>
+                    <div class="vehicle-type">Aceleración rápida</div>
+                </div>
+                <div class="vehicle-card">
+                    <div class="vehicle-image">SUV</div>
+                    <h4>Clase SUV</h4>
+                    <div class="vehicle-type">Familiar / Resistente</div>
+                </div>
+                <div class="vehicle-card">
+                    <div class="vehicle-image">MOTOS</div>
+                    <h4>Clase Moto</h4>
+                    <div class="vehicle-type">Ágiles / Pequeñas</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Roadmap Section -->
+    <section id="roadmap" class="roadmap">
+        <div class="section-container">
+            <div class="section-header">
+                <div class="section-subtitle">ROADMAP</div>
+                <h2 class="section-title">
+                    <span>Cronograma</span> de desarrollo
+                </h2>
+            </div>
+            <div class="roadmap-timeline">
+                <div class="milestone">
+                    <div class="milestone-date">
+                        <span class="milestone-quarter">2024-2025</span>
+                    </div>
+                    <div class="milestone-content">
+                        <h4>Desarrollo inicial</h4>
+                        <p>Diseño del mapa, sistemas base, vehículos iniciales. Pruebas internas.</p>
+                    </div>
+                </div>
+                <div class="milestone">
+                    <div class="milestone-date">
+                        <span class="milestone-quarter">2026</span>
+                    </div>
+                    <div class="milestone-content">
+                        <h4>Beta cerrada</h4>
+                        <p>Pruebas con un grupo limitado de jugadores. Implementación de misiones principales.</p>
+                    </div>
+                </div>
+                <div class="milestone">
+                    <div class="milestone-date">
+                        <span class="milestone-quarter">2027</span>
+                    </div>
+                    <div class="milestone-content">
+                        <h4>Lanzamiento</h4>
+                        <p>Versión inicial del juego con mapa completo, misiones no saldran en el lancamiento y modo online pronto</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter">
+        <div class="newsletter-container">
+            <h3>Recibe actualizaciones</h3>
+            <p>Te enviaremos información sobre el progreso del desarrollo y fechas de pruebas cuando estén disponibles.</p>
+            <form class="newsletter-form">
+                <input type="email" class="newsletter-input" placeholder="Tu correo electrónico" required>
+                <button type="submit" class="newsletter-btn">Suscribirme</button>
+            </form>
+            <p class="newsletter-note">No enviaremos spam. Solo información relevante del desarrollo.</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="logo">
+                <span class="logo-icon">GTR</span>
+                <span class="logo-text">GRAND THEFT ROBLOX</span>
+            </div>
+            <div class="footer-links">
+                <a href="#inicio">Inicio</a>
+                <a href="#acerca">Acerca de</a>
+                <a href="#caracteristicas">Características</a>
+                <a href="#roadmap">Roadmap</a>
+            </div>
+            <div class="footer-social">
+                <a href="#">Discord</a>
+                <a href="#">Twitter</a>
+                <a href="#">YouTube</a>
+            </div>
+        </div>
+        <div class="footer-copyright">
+            <p>Grand Theft Roblox es un juego independiente en Roblox. No está afiliado con Rockstar Games.</p>
+            <p style="margin-top: 12px;">© 2026 Grand Theft Roblox. Desarrollo en curso.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll para los enlaces de navegación
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
